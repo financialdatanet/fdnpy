@@ -197,7 +197,7 @@ When making requests, ensure that each URL ends with ?key=API\_KEY. If the URL a
 
 Some API endpoints may specify a limit on records to be retrieved per API call. To retrieve all the data available from these endpoints, use the offset parameter. For example, if the record limit is 500, then with the first API call, you will retrieve records 0–499, with the second API call records 500–999, etc.
 
-API rate limits vary by subscription.  <code>Free subscription</code>s include up to 300 requests per day.  <code>Standard subscription</code>s are limited to 10 requests per second, while Premium and Professional subscriptions to 30 requests per second. Enterprise subscribers have a limit of 50 requests per second.
+API rate limits vary by subscription. Free subscriptions include up to 300 requests per day. Standard subscriptions are limited to 10 requests per second, while Premium and Professional subscriptions to 30 requests per second. Enterprise subscribers have a limit of 50 requests per second.
 
 If you prefer to query all our financial data through a single endpoint, see the [Universal Query](https://financialdata.net/universal-query) documentation. It allows you to customize the returned fields, apply filters, and retrieve only the data you need. We also offer several official tools for easier integration: a [Python SDK](https://github.com/financialdatanet/fdnpy) (available on GitHub), an [MCP server](https://financialdata.net/mcp-server) for AI agents, and an [Excel add-in](https://financialdata.net/excel-addin) for spreadsheet-based workflows.
 
