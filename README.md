@@ -15,12 +15,12 @@ from fdnpy import FinancialDataClient
 # Replace 'YOUR_API_KEY' with your actual key  
 client = FinancialDataClient(api_key='YOUR_API_KEY')
 
-# Get stock prices for Microsoft  
-prices = client.get_stock_prices(identifier='MSFT')  
+# Get stock prices for Microsoft
+prices = client.get_stock_prices(identifier='MSFT', max_records=1000)  
 print(prices[0], end='\n\n')
 
-# Get Microsoft's balance sheet  
-balance_sheet = client.get_balance_sheet_statements(identifier='MSFT', period='year')  
+# Get Microsoft's balance sheet
+balance_sheet = client.get_balance_sheet_statements(identifier='MSFT', period='year') 
 print(balance_sheet[0], end='\n\n')  
 
 # Get custom data by selecting specific fields and applying filters
@@ -47,7 +47,7 @@ The client uses `requests` under the hood and supports automatic pagination, ret
 
 Low-level HTTP request handler with retries.
 
-### get_data(endpoint, params, limit)
+### get_data(endpoint, params=None, limit=None, max_records=None)
 
 Handles pagination and aggregates all available records.
 
@@ -55,132 +55,132 @@ Handles pagination and aggregates all available records.
 ## API Endpoints
 
 ### Symbol Lists
-- get_stock_symbols()
-- get_international_stock_symbols()
-- get_etf_symbols()
-- get_commodity_symbols()
-- get_otc_symbols()
+- get_stock_symbols(max_records=None)
+- get_international_stock_symbols(max_records=None)
+- get_etf_symbols(max_records=None)
+- get_commodity_symbols(max_records=None)
+- get_otc_symbols(max_records=None)
 
 ### Market Data
-- get_stock_quotes(identifiers)
-- get_stock_prices(identifier)
-- get_international_stock_prices(identifier)
-- get_minute_prices(identifier, date)
-- get_latest_prices(identifier)
-- get_commodity_prices(identifier)
-- get_otc_prices(identifier)
-- get_otc_volume(identifier)
+- get_stock_quotes(identifiers, max_records=None)
+- get_stock_prices(identifier, max_records=None)
+- get_international_stock_prices(identifier, max_records=None)
+- get_minute_prices(identifier, date, max_records=None)
+- get_latest_prices(identifier, max_records=None)
+- get_commodity_prices(identifier, max_records=None)
+- get_otc_prices(identifier, max_records=None)
+- get_otc_volume(identifier, max_records=None)
 
 ### Market Indexes
-- get_index_symbols()
-- get_index_quotes(identifiers)
-- get_index_prices(identifier)
-- get_index_constituents(identifier)
+- get_index_symbols(max_records=None)
+- get_index_quotes(identifiers, max_records=None)
+- get_index_prices(identifier, max_records=None)
+- get_index_constituents(identifier, max_records=None)
 
 ### Derivatives Data
-- get_option_chain(identifier)
-- get_option_prices(identifier)
-- get_option_greeks(identifier)
-- get_futures_symbols()
-- get_futures_prices(identifier)
+- get_option_chain(identifier, max_records=None)
+- get_option_prices(identifier, max_records=None)
+- get_option_greeks(identifier, max_records=None)
+- get_futures_symbols(max_records=None)
+- get_futures_prices(identifier, max_records=None)
 
 ### Crypto Currencies
-- get_crypto_symbols()
-- get_crypto_information(identifier)
-- get_crypto_quotes(identifiers)
-- get_crypto_prices(identifier)
-- get_crypto_minute_prices(identifier, date)
+- get_crypto_symbols(max_records=None)
+- get_crypto_information(identifier, max_records=None)
+- get_crypto_quotes(identifiers, max_records=None)
+- get_crypto_prices(identifier, max_records=None)
+- get_crypto_minute_prices(identifier, date, max_records=None)
 
 ### Forex Data
-- get_forex_symbols()
-- get_forex_quotes(identifiers)
-- get_forex_prices(identifier)
-- get_forex_minute_prices(identifier, date)
+- get_forex_symbols(max_records=None)
+- get_forex_quotes(identifiers, max_records=None)
+- get_forex_prices(identifier, max_records=None)
+- get_forex_minute_prices(identifier, date, max_records=None)
 
 ### Basic Information
-- get_company_information(identifier)
-- get_international_company_information(identifier)
-- get_key_metrics(identifier)
-- get_international_key_metrics(identifier)
-- get_market_cap(identifier)
-- get_employee_count(identifier)
-- get_executive_compensation(identifier)
-- get_securities_information(identifier)
+- get_company_information(identifier, max_records=None)
+- get_international_company_information(identifier, max_records=None)
+- get_key_metrics(identifier, max_records=None)
+- get_international_key_metrics(identifier, max_records=None)
+- get_market_cap(identifier, max_records=None)
+- get_employee_count(identifier, max_records=None)
+- get_executive_compensation(identifier, max_records=None)
+- get_securities_information(identifier, max_records=None)
 
 ### Financial Statements
-- get_income_statements(identifier, period=None)
-- get_balance_sheet_statements(identifier, period=None)
-- get_cash_flow_statements(identifier, period=None)
-- get_international_income_statements(identifier, period=None)
-- get_international_balance_sheet_statements(identifier, period=None)
-- get_international_cash_flow_statements(identifier, period=None)
+- get_income_statements(identifier, period=None, max_records=None)
+- get_balance_sheet_statements(identifier, period=None, max_records=None)
+- get_cash_flow_statements(identifier, period=None, max_records=None)
+- get_international_income_statements(identifier, period=None, max_records=None)
+- get_international_balance_sheet_statements(identifier, period=None, max_records=None)
+- get_international_cash_flow_statements(identifier, period=None, max_records=None)
 
 ### Financial Ratios
-- get_liquidity_ratios(identifier, period=None)
-- get_solvency_ratios(identifier, period=None)
-- get_efficiency_ratios(identifier, period=None)
-- get_profitability_ratios(identifier, period=None)
-- get_valuation_ratios(identifier, period=None)
+- get_liquidity_ratios(identifier, period=None, max_records=None)
+- get_solvency_ratios(identifier, period=None, max_records=None)
+- get_efficiency_ratios(identifier, period=None, max_records=None)
+- get_profitability_ratios(identifier, period=None, max_records=None)
+- get_valuation_ratios(identifier, period=None, max_records=None)
 
 ### Market News
-- get_latest_news(date)
-- get_press_releases(identifier)
-- get_sec_press_releases(date)
-- get_fed_press_releases(date)
+- get_latest_news(date, max_records=None)
+- get_press_releases(identifier, max_records=None)
+- get_sec_press_releases(date, max_records=None)
+- get_fed_press_releases(date, max_records=None)
 
 ### Event Calendars
-- get_earnings_calendar(date)
-- get_ipo_calendar(date)
-- get_splits_calendar(date)
-- get_dividends_calendar(date)
-- get_economic_calendar(date)
+- get_earnings_calendar(date, max_records=None)
+- get_ipo_calendar(date, max_records=None)
+- get_splits_calendar(date, max_records=None)
+- get_dividends_calendar(date, max_records=None)
+- get_economic_calendar(date, max_records=None)
 
 ### Economic Data
-- get_economic_indicators()
-- get_economic_indicator_values(identifier)
+- get_economic_indicators(max_records=None)
+- get_economic_indicator_values(identifier, max_records=None)
 
 ### Insider Trading
-- get_insider_transactions(identifier)
-- get_proposed_sales(identifier)
-- get_senate_trading(identifier)
-- get_house_trading(identifier)
+- get_insider_transactions(identifier, max_records=None)
+- get_proposed_sales(identifier, max_records=None)
+- get_senate_trading(identifier, max_records=None)
+- get_house_trading(identifier, max_records=None)
 
 ### Institutional Trading
-- get_institutional_investors()
-- get_institutional_holdings(identifier)
-- get_institutional_portfolio_statistics(identifier)
+- get_institutional_investors(max_records=None)
+- get_institutional_holdings(identifier, max_records=None)
+- get_institutional_portfolio_statistics(identifier, max_records=None)
 
 ### ETF Data
-- get_etf_quotes(identifiers)
-- get_etf_prices(identifier)
-- get_etf_minute_prices(identifier, date)
-- get_etf_holdings(identifier)
+- get_etf_quotes(identifiers, max_records=None)
+- get_etf_prices(identifier, max_records=None)
+- get_etf_minute_prices(identifier, date, max_records=None)
+- get_etf_holdings(identifier, max_records=None)
 
 ### Mutual Funds
 
-- get_mutual_fund_symbols()
-- get_mutual_fund_holdings(identifier)
-- get_mutual_fund_statistics(identifier)
+- get_mutual_fund_symbols(max_records=None)
+- get_mutual_fund_holdings(identifier, max_records=None)
+- get_mutual_fund_statistics(identifier, max_records=None)
 
 ### ESG Data
-- get_esg_scores(identifier)
-- get_esg_ratings(identifier)
-- get_industry_esg_scores(date)
+- get_esg_scores(identifier, max_records=None)
+- get_esg_ratings(identifier, max_records=None)
+- get_industry_esg_scores(date, max_records=None)
 
 ### Investment Advisers
-- get_investment_adviser_names()
-- get_investment_adviser_information(identifier)
+- get_investment_adviser_names(max_records=None)
+- get_investment_adviser_information(identifier, max_records=None)
 
 ### Miscellaneous Data
-- get_analyst_consensus(identifier)
-- get_earnings_releases(identifier)
-- get_initial_public_offerings(identifier)
-- get_stock_splits(identifier)
-- get_dividends(identifier)
-- get_short_interest(identifier)
+- get_analyst_consensus(identifier, max_records=None)
+- get_earnings_releases(identifier, max_records=None)
+- get_initial_public_offerings(identifier, max_records=None)
+- get_stock_splits(identifier, max_records=None)
+- get_dividends(identifier, max_records=None)
+- get_short_interest(identifier, max_records=None)
 
 ### Universal Query
-- universal_query(dataset, fields, filters=None)
+- universal_query(dataset, fields, filters=None, max_records=None)
 
 
 ## Return Values
@@ -197,7 +197,9 @@ When making requests, ensure that each URL ends with ?key=API\_KEY. If the URL a
 
 Some API endpoints may specify a limit on records to be retrieved per API call. To retrieve all the data available from these endpoints, use the offset parameter. For example, if the record limit is 500, then with the first API call, you will retrieve records 0–499, with the second API call records 500–999, etc.
 
-If you prefer to query all our financial data through a single, customizable endpoint, see the [Universal Query](https://financialdata.net/universal-query) documentation. We also offer several official tools for fast integration: a [Python SDK](https://github.com/financialdatanet/fdnpy) (available on GitHub), an [MCP server](https://financialdata.net/mcp-server) for AI agents, and an [Excel add-in](https://financialdata.net/excel-addin) for spreadsheet-based workflows.
+API rate limits vary by subscription.  <code>Free subscription</code>s include up to 300 requests per day.  <code>Standard subscription</code>s are limited to 10 requests per second, while Premium and Professional subscriptions to 30 requests per second. Enterprise subscribers have a limit of 50 requests per second.
+
+If you prefer to query all our financial data through a single endpoint, see the [Universal Query](https://financialdata.net/universal-query) documentation. It allows you to customize the returned fields, apply filters, and retrieve only the data you need. We also offer several official tools for easier integration: a [Python SDK](https://github.com/financialdatanet/fdnpy) (available on GitHub), an [MCP server](https://financialdata.net/mcp-server) for AI agents, and an [Excel add-in](https://financialdata.net/excel-addin) for spreadsheet-based workflows.
 
 #### Stock Symbols <code>Free subscription</code>
 
@@ -234,7 +236,7 @@ Get a list of stock symbols for publicly traded US and international companies. 
 
 #### International Stock Symbols <code>Free subscription</code>
 
-Retrieve a list of stock symbols for publicly traded international companies. Data is available for the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 500 records per API call.
+Retrieve a list of stock symbols for publicly traded international companies. Data is available for the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 500 records per API call.
 
 - ###### Endpoint
 
@@ -316,15 +318,15 @@ The commodity market covers the trading of raw materials like oil, gold, coffee,
   [
     {
       "trading_symbol": "BZ",
-      "description": "Brent Crude Oil Futures (NYMEX)"
+      "description": "Brent Crude Oil Futures"
     },
     {
-      "trading_symbol": "CJ",
-      "description": "Cocoa Futures (NYMEX)"
+      "trading_symbol": "CC",
+      "description": "Cocoa Futures"
     },
     {
       "trading_symbol": "CL",
-      "description": "Crude Oil Futures (NYMEX)"
+      "description": "Crude Oil Futures"
     },
     ...
   ]
@@ -401,7 +403,7 @@ Get real-time stock quotes, including the last price, change, and percentage cha
 
 #### Stock Prices <code>Free subscription</code>
 
-The API endpoint provides more than 10 years of daily historical stock prices and volumes. The data covers several thousand US and international companies. There is a limit of 300 records per API call.
+The API endpoint provides more than 20 years of daily historical stock prices and volumes. The data covers several thousand US and international companies. There is a limit of 300 records per API call.
 
 - ###### Endpoint
 
@@ -441,7 +443,7 @@ The API endpoint provides more than 10 years of daily historical stock prices an
 
 #### International Stock Prices <code>Standard subscription</code>
 
-Get more than 10 years of daily historical stock prices and volumes. Data is available for the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 300 records per API call.
+Get more than 20 years of daily historical stock prices and volumes. Data is available for the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 300 records per API call.
 
 - ###### Endpoint
 
@@ -464,7 +466,7 @@ Get more than 10 years of daily historical stock prices and volumes. Data is ava
       "high": 2543.5,
       "low": 2461.5,
       "close": 2486.5,
-      "volume": 12476281.0
+      "volume": 8006885.0
     },
     {
       "trading_symbol": "SHEL.L",
@@ -473,7 +475,7 @@ Get more than 10 years of daily historical stock prices and volumes. Data is ava
       "high": 2446.0,
       "low": 2373.0,
       "close": 2436.5,
-      "volume": 4203522.0
+      "volume": 4203214.0
     },
     ...
   ]
@@ -481,7 +483,7 @@ Get more than 10 years of daily historical stock prices and volumes. Data is ava
 
 #### Minute Prices <code>Standard subscription</code>
 
-The API endpoint provides more than 7 years of one-minute historical prices and volumes. The data is available for over 10,000 securities, including US stocks, international stocks, and exchange-traded funds. The timezone used for time values is UTC (Coordinated Universal Time). There is a limit of 300 records per API call.
+The API endpoint provides more than 10 years of one-minute historical prices and volumes. The data is available for over 10,000 securities, including US stocks, international stocks, and exchange-traded funds. The timezone used for time values is UTC (Coordinated Universal Time). There is a limit of 300 records per API call.
 
 - ###### Endpoint
 
@@ -562,7 +564,7 @@ Get one-minute stock prices and trading volumes for the current week. Data is av
 
 #### Commodity Prices <code>Free subscription</code>
 
-The commodity market comprises the trading of raw materials such as oil, gold, coffee, etc. Our API offers over ten years of end-of-day historical prices and volumes for major commodities. There is a limit of 300 records per API call.
+The commodity market comprises the trading of raw materials such as oil, gold, coffee, etc. Our API offers over 20 years of end-of-day historical prices and volumes for major commodities. There is a limit of 300 records per API call.
 
 - ###### Endpoint
 
@@ -581,20 +583,20 @@ The commodity market comprises the trading of raw materials such as oil, gold, c
     {
       "trading_symbol": "ZC",
       "date": "2024-12-03",
-      "open": 425.0,
-      "high": 428.0,
-      "low": 422.75,
-      "close": 423.25,
-      "volume": 4078.0
+      "open": 433.0,
+      "high": 436.0,
+      "low": 431.0,
+      "close": 432.25,
+      "volume": 150614.0
     },
     {
       "trading_symbol": "ZC",
       "date": "2024-12-02",
-      "open": 423.0,
-      "high": 425.5,
-      "low": 420.75,
-      "close": 424.5,
-      "volume": 3877.0
+      "open": 433.0,
+      "high": 435.0,
+      "low": 429.75,
+      "close": 432.5,
+      "volume": 173212.0
     },
     ...
   ]
@@ -747,7 +749,7 @@ Get real-time market index quotes, including the last price, change, and percent
 
 #### Index Prices <code>Standard subscription</code>
 
-Our API allows you to retrieve more than 10 years of daily historical market index prices and trading volumes. There is a limit of 300 records per API call.
+Our API allows you to retrieve more than 20 years of daily historical market index prices and trading volumes. There is a limit of 300 records per API call.
 
 - ###### Endpoint
 
@@ -827,7 +829,7 @@ Index constituents are the individual components that comprise a market index. T
 
 #### Option Chain <code>Standard subscription</code>
 
-Options chains display a list of all available option contracts for a specific underlying security. The API endpoint provides option chain data for several thousand US and international companies. There is a limit of 300 records per API call.
+Options chains display a list of all available option contracts for a specific underlying security. The API endpoint provides option chain data for major US-listed companies. There is a limit of 300 records per API call.
 
 - ###### Endpoint
 
@@ -871,12 +873,12 @@ Stock options give the right to buy or sell shares of a specific stock at a pred
 
 - ###### Endpoint
 
-  `https://financialdata.net/api/v1/option-prices?identifier=MSFT260123C00455000`
+  `https://financialdata.net/api/v1/option-prices?identifier=MSFT270115C00585000`
 - ###### Parameters
 
   | Name | Type | Description | Example |
   | --- | --- | --- | --- |
-  | identifier | string | The contract name for a stock option. | MSFT260123C00455000 |
+  | identifier | string | The contract name for a stock option. | MSFT270115C00585000 |
   | offset | integer | (Optional) The initial position of the record subset, which indicates how many records to skip. Defaults to 0. | 300 |
   | format | string | (Optional) The format of the returned data, either JSON or CSV. Defaults to JSON. | json, csv |
 - ###### Response
@@ -884,22 +886,22 @@ Stock options give the right to buy or sell shares of a specific stock at a pred
   ```json
   [
     {
-      "contract_name": "MSFT250417C00400000",
-      "date": "2025-03-07",
-      "open": 11.45,
-      "high": 11.9,
-      "low": 8.75,
-      "close": 11.25,
-      "volume": 1005.0
+      "contract_name": "MSFT270115C00585000",
+      "date": "2026-10-28",
+      "open": 10.65,
+      "high": 10.8,
+      "low": 9.48,
+      "close": 10.7,
+      "volume": 631.0
     },
     {
-      "contract_name": "MSFT250417C00400000",
-      "date": "2025-03-06",
+      "contract_name": "MSFT270115C00585000",
+      "date": "2026-10-27",
       "open": 11.65,
-      "high": 16.0,
-      "low": 11.5,
-      "close": 13.86,
-      "volume": 1299.0
+      "high": 12.2,
+      "low": 10.65,
+      "close": 11.3,
+      "volume": 1084.0
     },
     ...
   ]
@@ -911,12 +913,12 @@ Option Greeks provide a way to measure the sensitivity of an option's price to n
 
 - ###### Endpoint
 
-  `https://financialdata.net/api/v1/option-greeks?identifier=MSFT260123C00455000`
+  `https://financialdata.net/api/v1/option-greeks?identifier=MSFT270115C00585000`
 - ###### Parameters
 
   | Name | Type | Description | Example |
   | --- | --- | --- | --- |
-  | identifier | string | The contract name for a stock option. | MSFT260123C00455000 |
+  | identifier | string | The contract name for a stock option. | MSFT270115C00585000 |
   | offset | integer | (Optional) The initial position of the record subset, which indicates how many records to skip. Defaults to 0. | 300 |
   | format | string | (Optional) The format of the returned data, either JSON or CSV. Defaults to JSON. | json, csv |
 - ###### Response
@@ -924,22 +926,22 @@ Option Greeks provide a way to measure the sensitivity of an option's price to n
   ```json
   [
     {
-      "contract_name": "MSFT250417C00400000",
-      "date": "2025-03-07",
-      "delta": 0.163203703354078,
-      "gamma": 0.000139524283246703,
-      "theta": -0.0218808916622069,
-      "vega": 0.324904955132613,
-      "rho": 0.0716368104421749
+      "contract_name": "MSFT270115C00585000",
+      "date": "2026-10-28",
+      "delta": 0.306813971752924,
+      "gamma": 0.00435563073209059,
+      "theta": -0.195434709522834,
+      "vega": 0.867607865713929,
+      "rho": 0.320939176230591
     },
     {
-      "contract_name": "MSFT250417C00400000",
-      "date": "2025-03-06",
-      "delta": 0.40771043689382,
-      "gamma": 0.000216457024980538,
-      "theta": -0.041187033759887,
-      "vega": 0.52266727480074,
-      "rho": 0.184554341455875
+      "contract_name": "MSFT270115C00585000",
+      "date": "2026-10-27",
+      "delta": 0.310157388566405,
+      "gamma": 0.00434630184020189,
+      "theta": -0.195643557624297,
+      "vega": 0.877767541308907,
+      "rho": 0.328429818294345
     },
     ...
   ]
@@ -1422,7 +1424,7 @@ This API endpoint provides basic information about the company, such as its LEI 
 
 #### International Company Information <code>Standard subscription</code>
 
-Our API provides basic information about the international company, such as its exchange, industry, employee count, and other key facts. Data is available for the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay.
+Our API provides basic information about the international company, such as its exchange, industry, employee count, and other key facts. Data is available for the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay.
 
 - ###### Endpoint
 
@@ -1501,7 +1503,7 @@ The API endpoint returns key financial metrics such as price-to-earnings ratio, 
 
 #### International Key Metrics <code>Premium subscription</code>
 
-The API endpoint returns key financial metrics, including price-to-earnings ratio, price-to-book ratio, and free cash flow. Data is available for several thousand international companies whose shares are traded on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay.
+The API endpoint returns key financial metrics, including price-to-earnings ratio, price-to-book ratio, and free cash flow. Data is available for several thousand international companies whose shares trade on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay.
 
 - ###### Endpoint
 
@@ -1526,19 +1528,19 @@ The API endpoint returns key financial metrics, including price-to-earnings rati
       "price_to_earnings_ratio": 904.290429042904,
       "earnings_growth_rate": 18.8235294117647,
       "price_earnings_to_growth_ratio": 48.0404290429043,
-      "book_value_per_share": 29.7614924967746,
-      "price_to_book_ratio": 92.0652752981708,
+      "book_value_per_share": 29.7616622530047,
+      "price_to_book_ratio": 92.0647501711157,
       "ebitda": 44745000000.0,
-      "enterprise_value": 16157872000000.0,
+      "enterprise_value": 16186219000000.0,
       "dividend_yield": -0.000524881306939585,
       "dividend_payout_ratio": -0.474967763637383,
-      "debt_to_equity_ratio": 0.26784485526859,
+      "debt_to_equity_ratio": 0.433752695077756,
       "capital_expenditures": 22025000000.0,
       "free_cash_flow": 20838000000.0,
       "return_on_equity": 0.102281067938896,
       "one_year_beta": 0.102195990430389,
-      "three_year_beta": 0.144974325024332,
-      "five_year_beta": 0.176490420763994
+      "three_year_beta": 0.142107197735777,
+      "five_year_beta": 0.178484750840163
     },
     ...
   ]
@@ -1866,7 +1868,7 @@ A cash flow statement is a financial statement that indicates how changes in bal
 
 #### International Income Statements <code>Premium subscription</code>
 
-Get all the individual financial items that comprise an income statement. Data is available for several thousand international companies whose shares are traded on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 50 records per API call.
+Get all the individual financial items that comprise an income statement. Data is available for several thousand international companies whose shares trade on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 50 records per API call.
 
 - ###### Endpoint
 
@@ -1910,7 +1912,7 @@ Get all the individual financial items that comprise an income statement. Data i
 
 #### International Balance Sheet Statements <code>Premium subscription</code>
 
-Get all individual financial items that make up a balance sheet statement. Data is available for several thousand international companies whose shares are traded on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 50 records per API call.
+Get all individual financial items that make up a balance sheet statement. Data is available for several thousand international companies whose shares trade on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 50 records per API call.
 
 - ###### Endpoint
 
@@ -1933,24 +1935,24 @@ Get all individual financial items that make up a balance sheet statement. Data 
       "fiscal_period": "FY",
       "period_end_date": "2024-12-31",
       "currency_code": "USD",
-      "cash_and_cash_equivalents": 37836000000.0,
-      "accounts_receivable": 31041000000.0,
+      "cash_and_cash_equivalents": 39110000000.0,
+      "accounts_receivable": 31230000000.0,
       "inventories": 23426000000.0,
-      "other_assets_current": null,
+      "other_assets_current": 28447000000.0,
       "total_assets_current": 127926000000.0,
       "property_plant_and_equipment": 185219000000.0,
-      "other_assets_non_current": null,
+      "other_assets_non_current": 23252000000.0,
       "total_assets_non_current": 259683000000.0,
       "total_assets": 387609000000.0,
       "accounts_payable": 29767000000.0,
-      "short_term_debt": 6920000000.0,
-      "other_liabilities_current": null,
+      "short_term_debt": 6940000000.0,
+      "other_liabilities_current": 38672000000.0,
       "total_liabilities_current": 95034000000.0,
-      "long_term_debt": 41456000000.0,
-      "other_liabilities_non_current": null,
+      "long_term_debt": 41500000000.0,
+      "other_liabilities_non_current": 46915000000.0,
       "total_liabilities_non_current": 112407000000.0,
       "total_liabilities": 207441000000.0,
-      "common_stock": 178307000000.0,
+      "common_stock": 510000000.0,
       "retained_earnings": 158834000000.0,
       "total_shareholders_equity": 178307000000.0
     },
@@ -1960,7 +1962,7 @@ Get all individual financial items that make up a balance sheet statement. Data 
 
 #### International Cash Flow Statements <code>Premium subscription</code>
 
-Access all the individual financial items that compose a cash flow statement. Data is available for several thousand international companies whose shares are traded on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 50 records per API call.
+Access all the individual financial items that compose a cash flow statement. Data is available for several thousand international companies whose shares trade on the following stock exchanges: Toronto, London, Frankfurt, Euronext Paris, Euronext Amsterdam, Tokyo, Hong Kong, Singapore, Switzerland, Australia, Indonesia, Malaysia, Korea, Brazil, Mexico, India, Bombay. There is a limit of 50 records per API call.
 
 - ###### Endpoint
 
@@ -1984,23 +1986,23 @@ Access all the individual financial items that compose a cash flow statement. Da
       "period_end_date": "2024-12-31",
       "currency_code": "USD",
       "depreciation_and_amortization": 22703000000.0,
-      "share_based_compensation_expense": null,
-      "change_in_accounts_receivable": null,
+      "share_based_compensation_expense": 0.0,
+      "change_in_accounts_receivable": 6578000000.0,
       "change_in_inventories": 1273000000.0,
       "change_in_other_assets": null,
-      "change_in_accounts_payable": null,
+      "change_in_accounts_payable": 0.0,
       "change_in_other_liabilities": null,
       "cash_from_operating_activities": 54687000000.0,
-      "acquisition_of_property_plant_and_equipment": null,
-      "acquisition_of_business": -1404000000.0,
+      "acquisition_of_property_plant_and_equipment": -19601000000.0,
+      "acquisition_of_business": -814000000.0,
       "cash_from_investing_activities": -15155000000.0,
       "payments_of_dividends": -8668000000.0,
-      "issuance_of_common_stock": null,
+      "issuance_of_common_stock": 0.0,
       "repurchase_of_common_stock": -14687000000.0,
-      "issuance_of_long_term_debt": 363000000.0,
-      "repayment_of_long_term_debt": -9672000000.0,
+      "issuance_of_long_term_debt": null,
+      "repayment_of_long_term_debt": null,
       "cash_from_financing_activities": -38435000000.0,
-      "change_in_cash": 1097000000.0,
+      "change_in_cash": 336000000.0,
       "cash_at_end_of_period": 39110000000.0
     },
     ...
@@ -2495,20 +2497,20 @@ Get a schedule of upcoming economic events and major indicator announcements, in
   ```json
   [
     {
-      "event_name": "GDP Y/Y (Q3)",
+      "event_name": "Industrial Capacity Utilization (Q3)",
       "country": "CHINA",
       "country_code": "CN",
       "time": "2025-10-19 21:00:00",
-      "previous_value": 5.2,
-      "actual_value": 4.8
+      "previous_value": 74.0,
+      "actual_value": 74.6
     },
     {
-      "event_name": "GDP Q/Q SA (Q3)",
+      "event_name": "Unemployment Rate (September)",
       "country": "CHINA",
       "country_code": "CN",
       "time": "2025-10-19 21:00:00",
-      "previous_value": 1.1,
-      "actual_value": 1.1
+      "previous_value": 5.3,
+      "actual_value": 5.2
     },
     ...
   ]
@@ -3528,7 +3530,7 @@ A dividend is the distribution of a company's earnings to its shareholders. Divi
     {
       "trading_symbol": "MSFT",
       "registrant_name": "MICROSOFT CORP",
-      "type": "Cash",
+      "type": "Quarterly",
       "amount": 0.83,
       "declaration_date": "2024-12-03",
       "ex_date": "2025-02-20",
@@ -3538,7 +3540,7 @@ A dividend is the distribution of a company's earnings to its shareholders. Divi
     {
       "trading_symbol": "MSFT",
       "registrant_name": "MICROSOFT CORP",
-      "type": "Cash",
+      "type": "Quarterly",
       "amount": 0.83,
       "declaration_date": "2024-09-16",
       "ex_date": "2024-11-21",

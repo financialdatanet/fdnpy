@@ -5,7 +5,7 @@ with open('README.md', 'r', encoding='utf-8') as file:
 
 setup(
     name='fdnpy',
-    version='0.6.1',
+    version='0.7.0',
     license='MIT',
     description='A Python SDK for FinancialData.Net API',
     long_description=long_description,

@@ -17,8 +17,8 @@ class TestFinancialDataClient(unittest.TestCase):
                    'index_prices': {'identifier': '^GSPC'},
                    'index_constituents': {'identifier': '^GSPC'},
                    'option_chain' : {'identifier': 'MSFT'},
-                   'option_prices': {'identifier': 'MSFT260828C00505000'},
-                   'option_greeks': {'identifier': 'MSFT260828C00505000'},
+                   'option_prices': {'identifier': 'MSFT270115C00585000'},
+                   'option_greeks': {'identifier': 'MSFT270115C00585000'},
                    'futures_prices': {'identifier': 'ZN'},
                    'crypto_information': {'identifier': 'BTC'},
                    'crypto_quotes': {'identifiers': ['BTCUSD', 'ETHUSD']},
@@ -102,7 +102,8 @@ class TestFinancialDataClient(unittest.TestCase):
         def test(self):
             
             key = method_name[4:] if method_name.startswith('get_') else method_name
-            kwargs = self.test_kwargs.get(key, {})          
+            kwargs = self.test_kwargs.get(key, {})       
+            kwargs['max_records'] = 1000
             print('Testing %s with kwargs: %s' % (method_name, kwargs))
             
             try:
